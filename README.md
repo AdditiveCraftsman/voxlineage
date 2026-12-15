@@ -5,7 +5,7 @@
 Local-first, model-agnostic audiobook production with multilingual narration, authorized voice reconstruction, text transformation, speech integrity verification and traceable provenance.
 
 ## Status
-The English T01 client, verifier and review workflow are implemented. Live gate **BLOCKED** at local OpenAPI discovery. No generated speech, identity results, hardware benchmarks or chapter acceptance. See [local execution](docs/local-smoke.md), [release audit and decision](docs/audit-2026-12-14.md) and [evidence](WORK.md).
+The English T01 client, verifier and review workflow are implemented. [Real CPU narrator trials](docs/english-control.md) matched all 30 words in four runs. The two corrected outputs passed watermark detection. **REVIEW** awaits independent listening. Cloning and chapter acceptance remain untested. See [local execution](docs/local-smoke.md), [release audit and decision](docs/audit-2026-12-14.md) and [evidence](WORK.md).
 
 ## Scope
 Preserve legally usable source books; extract and audit text; optionally translate or adapt textual style without overwriting the original; synthesize using interchangeable voice profiles; compare speech against intended text; export MP3/M4B with a provenance manifest. Clearly label synthetic historical reconstructions; do not represent them as archival recordings.

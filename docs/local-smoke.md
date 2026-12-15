@@ -1,5 +1,7 @@
 # Local English smoke run
 
+For the provisioned target, start with [the measured run and local launcher](english-control.md).
+
 Use a private checkout of dev/controlled-speech-poc on the target Windows PC. Python 3.11+ standard library only. Work at repository root. Use a trusted private disk. The ignored runs/ directories include private transcripts and audio. Never share them unredacted. Keep private/ and runs/ out of Git and cloud sync.
 
 ## 1. Probe without generating

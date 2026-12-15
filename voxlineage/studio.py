@@ -19,7 +19,7 @@ VOICES = "/v1/audio/voices"
 
 
 def request(path, body=None, content_type="application/json"):
-    conn = http.client.HTTPConnection("127.0.0.1", 3900, timeout=600 if body else 15)
+    conn = http.client.HTTPConnection("127.0.0.1", 3900, timeout=600 if body else 120)
     try:
         conn.request("POST" if body else "GET", path, body, {"Content-Type": content_type})
         response = conn.getresponse()
