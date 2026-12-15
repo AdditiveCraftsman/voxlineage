@@ -9,3 +9,12 @@ Audit repo and upstream VoiceStudio latest packaged release against source audit
 5. Report PASS/REVIEW/FAIL/BLOCKED with evidence and next smallest experiment. Do not add UI, databases, downloads, historical cloning or custom engine management.
 ## Acceptance
 One authorized cloned chapter, no material speech omissions/duplicates/additions, correct ordering, independently reviewed transcript, playable export, recorded provenance, demonstrated cache reuse and API-only control. No actual benchmark results exist yet. Spanish/code switching qualification is separate from English POC. Do not claim reproducible identical audio merely from seed.
+
+## Development evidence · 2026-12-14
+
+Branch dev/controlled-speech-poc from main 2f674ec. [ADR 001](docs/audit-2026-12-14.md) and [local smoke procedure](docs/local-smoke.md) govern this experiment.
+
+- **Measured on this Windows execution host** — Windows 10 build 19045, Intel i7-4700HQ, NVIDIA GTX 860M 2048 MiB driver 582.78. GlobalMemoryStatusEx reported 8,470,376,448 physical bytes and 807,063,552 available at sampling. C had 21.24 GiB free, E 208.30 GiB. Recheck before use. Confirm host is the intended target. No inference speed or compatibility established.
+- **PASS offline** — Python 3.15.2, python -m unittest -v, 10 tests. Real file hashing, alignment, WAV parsing, SSE and loopback HTTP to a fake receiver. Synthetic PCM, mock profiles, mocked model checks in pipeline tests, synthetic listener decisions and echoed ASR. Wrong weight rejection tested separately. No speech inference.
+- **BLOCKED live** — 2026-12-15T03:23:49Z, probe d5665d4c55f94dc38982d46484ee9d92, GET 127.0.0.1:3900/openapi.json refused (WinError 10061). No matching process or installation found in checked standard locations. FFmpeg absent from PATH. Bundled FFmpeg, runtime schema, engines, weights and routing unverified. No authorized clip supplied. No installer, weights, reference or benchmark outputs committed.
+- **Next experiment** — confirm target, memory headroom and approved offline provisioning. Probe the pinned build, then run and independently review the cold and warm Kitten controls. Resolve GGUF rights and obtain clip-specific permission before the clone. A real T01 PASS is still required before extending the client. Chapter, export, cache and resume gates remain UNTESTED.

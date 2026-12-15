@@ -1,4 +1,7 @@
 # Architecture and component contracts
+
+> 2026-12-14 update · [ADR 001](audit-2026-12-14.md) supersedes older release assumptions. [T01-v1 procedure](local-smoke.md) covers only the short English gate. See [measured status](../WORK.md).
+
 Modular monolith, local-first, filesystem + JSON manifests; configuration YAML or JSON. Avoid copying upstream internals. Canonical artifacts: immutable SourceDocument (bytes/hash/rights), BookMetadata, DocumentSection (ordered source references), RawTextArtifact, CleanTextArtifact, TransformedTextArtifact, expected spoken text, RenderPlan (chapter/span IDs, offsets, text hashes), VoiceEvidence (reference hash, origin, consent/license), VoiceProfile (provider ID and settings), SynthesisRequest/Result, AudioArtifact, VerificationResult, GenerationJob. Keep text style separate from vocal style and evidence separate from model conditioning.
 Pipeline: import → extract → compare source → deterministic cleanup → optional approved transformation → expected text → plan → preview → synthesize → ASR + human review → assemble/export → verify final artifact → manifest. Original never overwritten; changes create new versions. Preserve all failed attempts. Project owns approval state and durable evidence; upstream owns engine lifecycle, native caching, synthesis, audio mastering/export. Do not duplicate parsers unless independent source audit requires them. Save accepted audio outside evictable caches.
 ## Provider boundary
